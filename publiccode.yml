@@ -1,0 +1,140 @@
+# Scheda per il catalogo del software libero della Pubblica Amministrazione
+# (Developers Italia, standard publiccode.yml 0.4). Descrive cosa Logos fa e
+# cosa no con le stesse parole della scheda F-Droid: un catalogo pubblico non
+# e' il posto per promettere piu' di quello che il codice mantiene.
+publiccodeYmlVersion: "0.4"
+
+name: DigitalValut Logos
+url: "https://github.com/digitalvalut/logos-protocol"
+landingURL: "https://digitalvalut.github.io/logos-protocol/"
+softwareVersion: "4.70"
+releaseDate: "2026-11-11"
+logo: modifica-icon-512.png
+
+platforms:
+  - web
+  - android
+
+categories:
+  - instant-messaging
+  - communications
+
+developmentStatus: stable
+softwareType: "standalone/mobile"
+
+intendedAudience:
+  scope:
+    - government
+    - society
+
+description:
+  it:
+    genericName: App di messaggistica cifrata
+    shortDescription: >-
+      Chat, chiamate e file cifrati da un capo all'altro, direttamente tra due
+      dispositivi: senza account e senza numero di telefono.
+    longDescription: |
+      DigitalValut Logos è un'applicazione libera e a codice aperto per chat,
+      chiamate audio e video e invio di file. Due dispositivi aprono una
+      connessione WebRTC privata e si parlano direttamente, con cifratura da
+      un capo all'altro. Non servono account né numero di telefono.
+
+      Un piccolo servizio di appoggio (relay) aiuta i dispositivi a trovarsi e,
+      sulle reti molto restrittive, inoltra traffico già cifrato che non può
+      leggere. Nessun database conserva le conversazioni. Il relay è un
+      Cloudflare Worker gestito dal progetto; il suo codice è nello stesso
+      repository (turn-worker/), quindi un ente può gestirne uno proprio.
+
+      Alla prima connessione entrambe le parti vedono lo stesso codice di
+      sicurezza di tre parole, ricavato dallo scambio crittografico: se
+      coincide, nessuno si è messo in mezzo. Il protocollo di segnalazione è
+      descritto per intero e analizzato con strumenti di verifica formale
+      (Tamarin, ProVerif, TLA+). La versione Android è pubblicata su F-Droid
+      con compilazione riproducibile. L'interfaccia è disponibile in 13 lingue.
+
+      Limiti dichiarati: una conversazione dal vivo richiede che entrambe le
+      parti siano collegate (il telefono dell'altro squilla anche ad app
+      chiusa, se lo squillo è attivo); senza l'opzione «Nascondi dove sei»
+      l'indirizzo IP è visibile alla persona con cui ci si collega, come in
+      ogni connessione diretta. Il progetto non ha ancora ricevuto un audit
+      di sicurezza indipendente.
+    documentation: "https://github.com/digitalvalut/logos-protocol#readme"
+    features:
+      - Chat, chiamate audio e video, condivisione dello schermo
+      - Invio di file fino a 512 MB alla qualità originale
+      - Nessun account e nessun numero di telefono
+      - Codice di sicurezza di tre parole contro gli intermediari
+      - Indirizzi permanenti e usa e getta
+      - Lettere sigillate per chi non è raggiungibile
+      - Interfaccia in 13 lingue
+  en:
+    genericName: Encrypted messenger
+    shortDescription: >-
+      End-to-end encrypted chat, calls and files, directly between two
+      devices: no account and no phone number.
+    longDescription: |
+      DigitalValut Logos is a free and open-source application for chat, audio
+      and video calls and file sharing. Two devices open a private WebRTC
+      connection and talk directly, end-to-end encrypted. No account and no
+      phone number are needed.
+
+      A small relay helps the devices find each other and, on very strict
+      networks, forwards traffic that is already encrypted and that it cannot
+      read. No database holds conversations. The relay is a Cloudflare Worker
+      run by the project; its source is in the same repository (turn-worker/),
+      so an organisation can run its own.
+
+      On first connection both sides see the same three-word security code,
+      derived from the cryptographic handshake: if it matches, nobody is in
+      the middle. The signalling protocol is written out and analysed with
+      formal verification tools (Tamarin, ProVerif, TLA+). The Android build is
+      published on F-Droid and is reproducible. The interface is available in
+      13 languages.
+
+      Declared limits: a live conversation needs both people connected (the
+      other phone rings even with the app closed, when ringing is switched
+      on); without "Hide where you are" the IP address is visible to the
+      person you connect to, as in any direct connection. The project has not
+      yet had an independent security audit.
+    documentation: "https://github.com/digitalvalut/logos-protocol#readme"
+    features:
+      - Chat, audio and video calls, screen sharing
+      - File transfer up to 512 MB at original quality
+      - No account and no phone number
+      - Three-word security code against intermediaries
+      - Permanent and throwaway addresses
+      - Sealed letters for people who cannot be reached
+      - Interface in 13 languages
+
+legal:
+  license: Apache-2.0
+  mainCopyrightOwner: Associazione di Promozione Sociale DigitalValut
+  repoOwner: Associazione di Promozione Sociale DigitalValut
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Giuseppe Falsone
+      email: info@digitalvalut.it
+
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - it
+    - en
+    - de
+    - fr
+    - es
+    - pt
+    - ru
+    - zh
+    - ar
+    - hi
+    - bn
+    - id
+    - ur
+
+dependsOn:
+  proprietary:
+    - name: Cloudflare Workers
+      optional: false
