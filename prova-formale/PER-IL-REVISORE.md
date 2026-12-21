@@ -19,8 +19,8 @@ Tutto è pubblico e rieseguibile. Niente qui chiede fiducia.
    workflow* (circa un'ora, i risultati sono nei log e nell'artefatto); o in
    locale con Tamarin 1.12 + Maude 3.5 e ProVerif 2.05.
 4. **Far girare i test**: `node --test` dalla radice, Node 22, nessuna
-   dipendenza da installare (tre minuti; 488 test, 74 suite — misurati il 16
-   settembre 2026, contateli voi).
+   dipendenza da installare (quattro minuti; 625 test, 92 suite — misurati il
+   21 dicembre 2026, contateli voi).
 5. **Dirci dove sbagliamo**: `SECURITY.md` dice come, in privato o in pubblico
    a vostra scelta.
 
