@@ -36,6 +36,11 @@ for v in /Volumes/*; do
   nome=$(basename "$v")
   [ "$nome" = "$BOOT" ] && continue
   [ "$nome" = "Macintosh HD" ] && continue
+  # Non sono dischi: le istantanee locali di Time Machine compaiono in /Volumes
+  # con questo nome, e offrirle fra le scelte confonde e basta.
+  case "$nome" in com.apple.TimeMachine*|.*|'Recovery') continue;; esac
+  # Un disco che non si puo' scrivere non serve a niente: non proporlo.
+  [ -w "$v" ] || continue
   DISCHI+=("$v")
 done
 
